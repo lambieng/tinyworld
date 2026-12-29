@@ -236,7 +236,89 @@ function firstGesture(event){
  start({automatic:true,gesture:true});
 }
 document.addEventListener("click",firstGesture,true);document.addEventListener("keydown",firstGesture,true);
-if(autoEnabled&&publicPage()&&source())start({automatic:true});
+
+if (publicPage() && !sessionStorage.getItem("tiny-welcome")) {
+    const welcome = document.createElement("dialog");
+
+    welcome.style.cssText = `
+        width: min(480px, 92vw);
+        border-radius: 28px;
+        text-align: center;
+        overflow: hidden;
+        padding: 0;
+    `;
+
+    welcome.innerHTML = `
+        <div style="
+            height: 190px;
+            background: url('assets/landscape.webp')
+            center / cover;
+        "></div>
+
+        <div style="padding: 28px;">
+            <p style="color: var(--gold);">
+                ✦ My Tiny World ✦
+            </p>
+
+            <h2 style="font-size: 32px;">
+                Chào mừng đến Xứ Sở Tí Hon!
+            </h2>
+
+            <p>Một chút phép thuật, một chút mộng mơ...</p>
+
+            <button id="enter-world" class="button primary">
+                ✨ Mở cửa & nghe nhạc
+            </button>
+
+            <p style="margin-top:16px;">
+                <button id="enter-silent"
+                    style="border:0;background:none;color:inherit;
+                    text-decoration:underline;">
+                    Vào mà không bật nhạc
+                </button>
+            </p>
+        </div>
+    `;
+
+    document.body.appendChild(welcome);
+
+    function enterWorld(withMusic) {
+        sessionStorage.setItem("tiny-welcome", "yes");
+        autoEnabled = withMusic;
+        autoPending = withMusic;
+        autoCheck.checked = withMusic;
+        setPreference("wonderland-autoplay", String(withMusic));
+        welcome.close();
+        welcome.remove();
+
+        if (withMusic && source()?.kind === "audio") {
+            start({automatic: true, gesture: true});
+        } else if (withMusic && source()) {
+            setRadio(true);
+            status.textContent =
+                "Nhấn Play trong Tiny Radio để nghe nhạc nhé!";
+        } else {
+            audio.pause();
+            closeProvider();
+        }
+    }
+
+    welcome.querySelector("#enter-world").onclick =
+        () => enterWorld(true);
+
+    welcome.querySelector("#enter-silent").onclick =
+        () => enterWorld(false);
+
+    welcome.addEventListener("cancel", event => {
+        event.preventDefault();
+        enterWorld(false);
+    });
+
+    welcome.showModal();
+
+} else if (autoEnabled && publicPage() && source()) {
+    start({automatic: true});
+}
 window.WonderlandAdmin.mount(config,updated=>{
  for(const key of ["home","design","profile","works","reflections","socials","canvases","playlists"])config[key]=updated[key];
  renderProfile();buildFilters();renderWorks();renderReflections();syncPlaylists(config.playlists);if(document.body.dataset.page==="lesson")renderLesson();
