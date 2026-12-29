@@ -235,8 +235,280 @@ function firstGesture(event){
  if(event.type==="keydown"&&!["Enter"," "].includes(event.key))return;
  start({automatic:true,gesture:true});
 }
-document.addEventListener("click",firstGesture,true);document.addEventListener("keydown",firstGesture,true);
 
+// Tiny Radio – YouTube IFrame Player API
+const originalOpen = openProvider;
+const originalClose = closeProvider;
+const originalRadio = setRadio;
+const originalPlay = play.onclick;
+const originalSwitch = switchTrack;
+const originalTrackChange = trackSel.onchange;
+
+let ytPlayer = null;
+let ytReady = false;
+let ytState = -1;
+let ytSession = 0;
+let ytApi = null;
+
+const ytId = src => {
+    if (src?.kind !== "youtube") return "";
+
+    try {
+        const id = new URL(src.src).searchParams.get("v");
+        return /^[\w-]{11}$/.test(id || "") ? id : "";
+    } catch {
+        return "";
+    }
+};
+
+function loadYouTubeAPI() {
+    if (window.YT?.Player)
+        return Promise.resolve(window.YT);
+
+    if (ytApi) return ytApi;
+
+    ytApi = new Promise((resolve, reject) => {
+        const previous = window.onYouTubeIframeAPIReady;
+
+        window.onYouTubeIframeAPIReady = () => {
+            try {
+                previous?.();
+            } finally {
+                resolve(window.YT);
+            }
+        };
+
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.onerror = reject;
+        document.head.append(script);
+
+        setTimeout(() => reject(new Error("API timeout")), 15000);
+    });
+
+    return ytApi;
+}
+
+closeProvider = function () {
+    ytSession++;
+
+    const old = ytPlayer;
+    ytPlayer = null;
+    ytReady = false;
+    ytState = -1;
+
+    try {
+        old?.destroy();
+    } catch {}
+
+    originalClose();
+};
+
+function showYouTubeState(state) {
+    ytState = state;
+
+    play.textContent = state === 1 ? "Ⅱ" : "▶";
+
+    play.setAttribute(
+        "aria-label",
+        state === 1 ? "Tạm dừng nhạc" : "Phát nhạc"
+    );
+
+    $("play-hint").textContent =
+        state === 1 ? "Ấn để tạm dừng" : "Ấn để phát nhạc";
+
+    $("radio-mini").textContent =
+        $("track-title").textContent;
+
+    document.querySelector(".record")
+        .classList.toggle("playing", state === 1);
+}
+
+function moveYouTube(index) {
+    const track = playlists[p]?.tracks[index];
+    const id = ytId(sourceOf(track));
+
+    if (!ytReady || !id) return false;
+
+    t = index;
+    trackSel.value = String(t);
+
+    $("track-title").textContent =
+        track.title || "Bản nhạc";
+
+    const link = providerBox.querySelector("a");
+    if (link) link.href = sourceOf(track).src;
+
+    showYouTubeState(3);
+
+    status.textContent = "Đang chuyển bài…";
+
+    ytPlayer.loadVideoById(id);
+
+    return true;
+}
+
+function nextYouTube(delta) {
+    const tracks = playlists[p]?.tracks || [];
+
+    for (let step = 1; step <= tracks.length; step++) {
+        const index =
+            (t + delta * step + tracks.length) % tracks.length;
+
+        if (moveYouTube(index)) return true;
+    }
+
+    return false;
+}
+
+openProvider = function (src) {
+    const id = ytId(src);
+
+    if (!id) return originalOpen(src);
+
+    closeProvider();
+    audio.pause();
+
+    const session = ytSession;
+
+    const frame = make("iframe", "radio-provider-frame");
+
+    frame.title = "Trình phát YouTube chính thức";
+    frame.height = "220";
+    frame.allow =
+        "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+
+    const url = new URL(src.embed);
+
+    url.searchParams.set("enablejsapi", "1");
+    url.searchParams.set("origin", location.origin);
+    url.searchParams.set("playsinline", "1");
+    url.searchParams.set("autoplay", "1");
+
+    frame.src = url.href;
+
+    const link = make(
+        "a",
+        "radio-provider-link",
+        "Mở trên YouTube ↗"
+    );
+
+    link.href = src.src;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    providerBox.append(frame, link);
+    providerBox.hidden = false;
+
+    external = true;
+
+    setRadio(true);
+    showYouTubeState(3);
+
+    status.textContent = "Đang mở trình phát YouTube…";
+
+    loadYouTubeAPI().then(YT => {
+        if (session !== ytSession) return;
+
+        ytPlayer = new YT.Player(frame, {
+            events: {
+                onReady(e) {
+                    if (session !== ytSession) return;
+
+                    ytReady = true;
+
+                    if (!radio.hidden)
+                        e.target.playVideo();
+                },
+
+                onStateChange(e) {
+                    if (session !== ytSession) return;
+
+                    showYouTubeState(e.data);
+
+                    if (e.data === 0 && !radio.hidden) {
+                        nextYouTube(1);
+                    } else if (e.data === 1) {
+                        status.textContent =
+                            "Đang phát cùng Tiny Radio ♫";
+                    }
+                },
+
+                onAutoplayBlocked() {
+                    if (session !== ytSession) return;
+
+                    showYouTubeState(2);
+
+                    status.textContent =
+                        "Nhấn Play trong khung YouTube nhé!";
+                },
+
+                onError() {
+                    if (session !== ytSession) return;
+
+                    showYouTubeState(2);
+
+                    status.textContent =
+                        "Video không phát được. Hãy chọn bài khác.";
+                }
+            }
+        });
+
+    }).catch(() => {
+        if (session === ytSession) {
+            status.textContent =
+                "API chưa sẵn sàng. Dùng Play trong khung YouTube.";
+        }
+    });
+};
+
+play.onclick = function () {
+    if (ytReady) {
+        if (ytState === 1) {
+            ytPlayer.pauseVideo();
+        } else {
+            setRadio(true);
+            ytPlayer.playVideo();
+        }
+    } else if (
+        external && source()?.kind === "youtube"
+    ) {
+        status.textContent =
+            "Nhấn Play trong khung YouTube nhé!";
+    } else {
+        originalPlay();
+    }
+};
+
+switchTrack = function (
+    delta,
+    resume = true,
+    gesture = false
+) {
+    if (ytReady && resume && nextYouTube(delta)) return;
+
+    originalSwitch(delta, resume, gesture);
+};
+
+trackSel.onchange = function () {
+    if (moveYouTube(Number(trackSel.value))) return;
+
+    originalTrackChange();
+};
+
+setRadio = function (open) {
+    if (!open && external && source()?.kind === "youtube") {
+        closeProvider();
+
+        status.textContent =
+            "Đã đóng trình phát YouTube.";
+    }
+
+    originalRadio(open);
+};
+ document.addEventListener("click",firstGesture,true);document.addEventListener("keydown",firstGesture,true);
 if (publicPage() && !sessionStorage.getItem("tiny-welcome")) {
     const welcome = document.createElement("dialog");
 
