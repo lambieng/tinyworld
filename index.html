@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f2e5">
+<meta name="description" content="My Tiny World – thế giới nhỏ của Trang, lưu giữ học tập, sáng tạo và hành trình trưởng thành.">
+<title>My Tiny World • Thế giới nhỏ của Trang</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="content.js"></script>
+<script defer src="builder.js"></script>
+<script defer src="admin.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="site-header">
+  <a class="brand" href="index.html" data-route="home" aria-label="My Tiny World, trang chủ"><span class="brand-flower" aria-hidden="true">✿</span><span>My Tiny<br><em>World</em></span></a>
+  <button id="menu-toggle" class="menu-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="navigation">☰</button>
+  <nav id="navigation" aria-label="Điều hướng chính">
+    <a href="index.html" data-route="home" class="active">Trang chủ</a><a href="about.html" data-route="about">About me</a><a href="learning.html" data-route="learning">Học tập &amp; Sáng tạo</a><a href="journey.html" data-route="journey">Tổng kết hành trình</a>
+  </nav>
+  <button id="theme-toggle" class="theme-toggle magic-control" aria-label="Chuyển sang chế độ đêm" title="Chọn giao diện sáng/tối" data-tip="Ấn để đổi trời sáng / tối nhé!"><span id="theme-icon">☾</span><small class="theme-hint">Sáng / tối</small></button>
+</header>
+<main id="main" tabindex="-1">
+<div class="portfolio-page" data-view="home">
+<section class="hero" id="trang-chu" aria-labelledby="hero-title">
+  <div class="hero-art"></div><div class="hero-shade"></div><div class="stars" aria-hidden="true">✧　·　　 ✦　　　·　 ✧</div>
+  <div class="hero-copy">
+    <p class="hero-note"><span>✧</span> Xứ Sở Tí Hon · Digital Portfolio</p>
+    <h1 id="hero-title" class="magic-heading"><span id="home-title">My Tiny</span><br><em id="home-accent">World</em><span aria-hidden="true" class="magic-star star-one">✦</span><span aria-hidden="true" class="magic-star star-two">✧</span><span aria-hidden="true" class="magic-star star-three">✦</span></h1>
+    <p class="hero-intro" id="home-intro">Thế giới nhỏ bé, những ước mơ không nhỏ.</p>
+    <a class="button primary magic-cta" href="#kham-pha"><span aria-hidden="true" class="cta-star cta-star-a">✦</span><span aria-hidden="true" class="cta-star cta-star-b">✧</span>Cùng đi khám phá <span aria-hidden="true">↗</span></a>
+    <button class="little-note magic-cta subtle-cta" id="surprise" type="button"><span aria-hidden="true" class="cta-star cta-star-a">✦</span>✿ Nhặt một lời nhắn <span aria-hidden="true" class="note-twinkle">✧</span></button>
+  </div>
+  <div class="hero-caption"><span>XỨ SỞ TÍ HON · MY TINY WORLD</span><span>Cuốn sách vẫn đang được viết…</span></div>
+  <a class="scroll-note" href="#kham-pha" aria-label="Cuộn xuống">↓</a>
+</section>
+<section class="section contents" id="kham-pha">
+  <div class="section-heading"><p class="handwriting">Mời bạn ghé chơi!</p><h2>Đi dạo một vòng nhé.</h2><p>Chọn một trang để mở đầu câu chuyện.</p></div>
+  <div class="chapter-grid">
+    <a class="chapter-card chapter-one" href="about.html" data-route="about"><div class="chapter-art"><span class="chapter-symbol">✿</span></div><div class="chapter-copy"><span class="chapter-index">Chương I</span><h3>About me</h3><p>Một người hay tò mò, thích khám phá.</p><span class="chapter-arrow">↗</span></div></a>
+    <a class="chapter-card chapter-two" href="learning.html" data-route="learning"><div class="chapter-art"><span class="chapter-symbol">✎</span></div><div class="chapter-copy"><span class="chapter-index">Chương II</span><h3>Học tập &amp; Sáng tạo</h3><p>Những thí nghiệm, bài tập và ý tưởng.</p><span class="chapter-arrow">↗</span></div></a>
+    <a class="chapter-card chapter-three" href="journey.html" data-route="journey"><div class="chapter-art"><span class="chapter-symbol">⌁</span></div><div class="chapter-copy"><span class="chapter-index">Chương III</span><h3>Tổng kết hành trình</h3><p>Nhìn lại những ngày mình đã lớn lên.</p><span class="chapter-arrow">↗</span></div></a>
+  </div>
+</section>
+</div>
+<div class="portfolio-page" data-view="about">
+<section class="chapter-banner about-banner"><div><p>Chương I</p><h1 class="magic-heading"><span>About me</span> <span aria-hidden="true" class="magic-star star-one">✦</span></h1><p>Người viết nên cuốn truyện nhỏ này.</p></div></section>
+<section id="ve-toi" class="section about">
+  <div class="about-portrait"><div class="polaroid"><div class="portrait-placeholder" id="portrait"><span>✿</span><small>Ảnh của Trang<br>thêm tại content.js</small></div><p>Hôm nay vẫn đang lớn lên!</p></div><span class="tape"></span></div>
+  <div class="about-copy"><p class="handwriting">Một chút về tác giả</p><h2>Xin chào,<br>mình là <em id="profile-name">Trang!</em></h2><p id="profile-bio"></p><p id="profile-extra"></p><dl class="profile-facts" id="profile-facts"></dl><div class="tags" id="profile-tags"></div><div class="quote-note">“Tò mò là một loại phép thuật.” <span>✧</span></div></div>
+</section>
+<section class="section personal-goals">
+  <div class="section-heading left"><p class="handwriting">Những điều mình hướng tới</p><h2>Mục tiêu, ước mơ &amp; định hướng phát triển cá nhân</h2><p class="draft-note">Bản nháp gợi ý, có thể chỉnh theo mục tiêu thực tế.</p></div>
+  <div class="goals-grid" id="profile-goals"></div>
+  <article class="portfolio-purpose"><span aria-hidden="true">✦</span><div><h3>Mục tiêu của portfolio</h3><p id="portfolio-purpose"></p></div></article>
+</section>
+<div class="section chapter-end"><a class="button secondary" href="index.html" data-route="home">← Về bìa sách</a><a class="button primary" href="learning.html" data-route="learning">Chương tiếp theo →</a></div>
+</div>
+<div class="portfolio-page" data-view="learning">
+<section class="chapter-banner learning-banner"><div><p>Chương II</p><h1 class="magic-heading"><span>Học tập &amp; Sáng tạo</span> <span aria-hidden="true" class="magic-star star-one">✦</span></h1><p>Những câu hỏi, ý tưởng và sản phẩm trên hành trình khám phá.</p></div></section>
+<section id="hoc-tap" class="section work">
+  <div class="section-heading left"><p class="handwriting">Xưởng nhỏ của sự tò mò</p><h2>Những sản phẩm của tôi</h2><p>Khám phá sáu bài tập, video và infographic của mình.</p></div>
+  <div class="work-tools"><div id="filters" class="filters" aria-label="Lọc sản phẩm"></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Tìm sản phẩm…" aria-label="Tìm sản phẩm"></label></div>
+  
+  <div id="work-grid" class="work-groups"></div><p id="no-results" class="empty" hidden>Không tìm thấy chiếc ý tưởng nào. Thử từ khóa khác nhé!</p>
+</section>
+<div class="section chapter-end"><a class="button secondary" href="about.html" data-route="about">← About me</a><a class="button primary" href="journey.html" data-route="journey">Chương tiếp theo →</a></div>
+</div>
+<div class="portfolio-page" data-view="journey">
+<section class="chapter-banner journey-banner"><div><p>Chương III</p><h1 class="magic-heading"><span>Tổng kết hành trình</span> <span aria-hidden="true" class="magic-star star-one">✦</span></h1><p>Gom nhặt những dấu chân, những lần vấp ngã và những ngôi sao nhỏ.</p></div></section>
+<section id="hanh-trinh" class="section reflection-section">
+ <div class="section-heading left"><p class="handwriting">Nhìn lại cuốn truyện đã viết</p><h2>Nhìn lại dự án cá nhân</h2><p class="draft-note">Bản nháp để bổ sung trải nghiệm và cảm nghĩ thực tế.</p></div>
+ <div id="reflection-list" class="reflection-list"></div>
+</section>
+<div class="section chapter-end"><a class="button secondary" href="learning.html" data-route="learning">← Học tập &amp; Sáng tạo</a><a class="button primary" href="index.html" data-route="home">Về bìa sách ✿</a></div>
+</div>
+<div class="portfolio-page" data-view="lesson">
+<section class="chapter-banner lesson-banner"><div><p id="lesson-label"></p><h1 class="magic-heading" id="lesson-title"></h1><p id="lesson-description"></p></div></section>
+<section class="section lesson-section"><a href="learning.html" data-route="learning" class="button secondary">← Quay về Học tập &amp; Sáng tạo</a><div id="lesson-content" class="lesson-content"></div><div id="lesson-navigation" class="lesson-navigation"></div></section>
+</div>
+<div class="portfolio-page" data-view="admin">
+<section class="admin-section section">
+ <div class="admin-heading"><div><p class="handwriting">Phía sau những trang sách</p><h1>Quản trị portfolio</h1><p>Thiết kế từng trang bằng kéo thả, chỉnh nội dung và xuất bản cập nhật.</p></div><a class="button secondary" href="index.html" data-route="home">← Xem website</a></div>
+ <section id="admin-login-panel" class="admin-login"><div class="login-symbol" aria-hidden="true">✦</div><h2>Chiếc chìa khóa bí mật</h2><p>Chỉ chủ sở hữu kho GitHub mới được mở trang chỉnh sửa và đăng nội dung.</p><form id="github-login-form"><label class="admin-field"><span>Tên tài khoản GitHub</span><input id="github-owner" autocomplete="username" placeholder="Tên đăng nhập GitHub" required></label><label class="admin-field"><span>Tên repository</span><input id="github-repo" placeholder="little-wonderland" required></label><label class="admin-field"><span>Nhánh xuất bản</span><input id="github-branch" value="main" required></label><label class="admin-field"><span>Fine-grained access token GitHub</span><input id="github-token" type="password" autocomplete="off" placeholder="Chỉ nhập token của chính bạn" required></label><button type="submit" class="button primary" id="github-login">Mở khóa quản trị ✨</button></form><p class="login-help">Token chỉ được giữ trong phiên đang mở và gửi trực tiếp tới GitHub để xác thực; không lưu vào website. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Tạo token</a> (chọn đúng repository, Contents: Read and write).</p><p id="github-login-status" role="status" class="admin-status"></p></section>
+ <div id="admin-editor" hidden>
+ <div class="admin-notice"><strong id="github-account"></strong><span> · Chỉ lưu bản nháp khi bấm Lưu. Bấm Đăng lên website để gửi nội dung trực tiếp tới GitHub.</span><button class="admin-mini" id="github-logout" type="button">Đăng xuất</button></div>
+ <div class="admin-toolbar"><button class="button primary" id="admin-publish" type="button">Đăng lên website ✦</button><button class="button secondary" id="admin-save" type="button">Lưu bản nháp</button><button class="button secondary" id="admin-export" type="button">Xuất file cập nhật</button><button class="button secondary" id="admin-export-html" type="button" hidden>Xuất website HTML</button><button class="button secondary" id="admin-backup" type="button">Sao lưu</button><label class="button secondary admin-import" for="admin-import">Nhập sao lưu</label><input id="admin-import" type="file" accept=".json,application/json" class="visually-hidden"></div>
+ <p id="admin-status" role="status" class="admin-status">Đang tải nội dung…</p>
+ <div class="admin-layout"><nav class="admin-tabs" id="admin-tabs" aria-label="Mục chỉnh sửa"></nav><div id="admin-fields" class="admin-fields"></div></div>
+ <div class="admin-bottom"><button class="button primary" id="admin-save-bottom" type="button">Lưu thay đổi</button><button class="button secondary" id="admin-reset" type="button">Bỏ bản nháp</button></div>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="footer-inner"><div><a class="brand" href="index.html" data-route="home"><span class="brand-flower">✿</span><span>My Tiny<br><em>World</em></span></a><p id="footer-text">Cảm ơn vì đã ghé qua!</p></div><div class="footer-connect"><span class="footer-label">Kết nối với mình</span><div class="social-links" id="social-links" aria-label="Mạng xã hội"></div></div><div class="footer-actions"><a href="admin.html" data-route="admin" class="back-top admin-link">⚙ Quản trị</a><a class="back-top" href="#main">Về đầu trang ↑</a></div></div><div class="foot-bottom">© <span id="year"></span> My Tiny World · Một cuốn sách chưa có hồi kết.</div></footer>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><button class="close" id="detail-close" aria-label="Đóng">×</button><p class="handwriting" id="detail-type"></p><h2 id="detail-title"></h2><div id="detail-body"></div></div></dialog>
+<dialog id="surprise-dialog" class="message-dialog" aria-labelledby="message-title"><div class="dialog-inner"><button class="close" id="message-close" aria-label="Đóng">×</button><span class="message-flower">✿</span><p class="handwriting">Một mẩu giấy nhặt được!</p><h2 id="message-title"></h2><button id="another-message" class="button primary">Nhặt thêm một mẩu</button></div></dialog>
+<aside class="radio" id="radio" aria-label="Trạm nhạc tí hon">
+  <div class="radio-panel" id="radio-panel" hidden>
+    <div class="radio-header"><span class="handwriting">Tiny Radio</span><button id="radio-close" aria-label="Thu nhỏ trình phát">×</button></div>
+    <div class="radio-current"><div class="album-icon" id="album-icon">☀</div><div><strong id="track-title">Chọn một bản nhạc</strong><p id="track-mood">Nhạc nền cho một chuyến đi nhỏ</p></div></div>
+    <label class="radio-label" for="playlist">Playlist</label><select id="playlist"></select>
+    <label class="radio-label" for="track-select">Bản nhạc</label><select id="track-select"></select>
+    <div class="music-progress"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="100" value="0" aria-label="Vị trí phát"><span id="duration">0:00</span></div>
+    <div class="radio-controls"><div class="radio-button-wrap"><button id="prev" class="magic-control" aria-label="Bản trước" data-tip="Quay lại bản nhạc trước">|◀</button><small>Bài trước</small></div><div class="radio-button-wrap"><button id="play" class="play-button magic-control" aria-label="Phát nhạc" data-tip="Ấn vào đây để phát nhạc">▶</button><small id="play-hint">Ấn để phát nhạc</small></div><div class="radio-button-wrap"><button id="next" class="magic-control" aria-label="Bản tiếp" data-tip="Đổi bài ở đây nhé!">▶|</button><small>Đổi bài →</small></div></div>
+    <label class="volume-label">Âm lượng <input id="volume" type="range" min="0" max="1" step=".05" value=".45"></label>
+    <label class="local-music" for="local-music">+ Thêm nhạc từ máy</label><input type="file" id="local-music" accept="audio/*" multiple class="visually-hidden"><small class="local-music-caption">Dùng tệp âm thanh bạn có quyền sử dụng. Chỉ phát trên máy bạn, không tải lên mạng.</small><p id="radio-status" role="status">Nhạc chỉ phát khi bạn bấm Play.</p>
+  </div>
+  <button class="radio-tab" id="radio-toggle" aria-expanded="false" aria-controls="radio-panel"><span class="record">♫</span><span><strong>Tiny Radio</strong><small id="radio-mini">Ấn vào đây để nghe nhạc ♫</small></span><span class="radio-chevron">⌃</span></button>
+  <audio id="audio" preload="metadata"></audio>
+</aside>
+</body>
+</html>
