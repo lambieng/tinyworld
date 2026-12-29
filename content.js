@@ -235,6 +235,17 @@ window.WONDERLAND = {
           "src": "assets/music/adventure.mp3"
         }
       ]
+    },
+    {
+      "name": "Disney",
+      "icon": "♫",
+      "mood": "",
+      "tracks": [
+        {
+          "title": "When will my life begin",
+          "src": "https://youtu.be/kRXmAIHYQR4?si=0lJDm6yIkBemcv3U"
+        }
+      ]
     }
   ],
   "home": {
@@ -247,5 +258,14 @@ window.WONDERLAND = {
     "palette": "forest",
     "heroAlign": "left",
     "workColumns": "3"
+  },
+  "canvases": {
+    "home": {
+      "mode": "off",
+      "height": 850,
+      "background": "#fffaf0",
+      "transparent": true,
+      "blocks": []
+    }
   }
 };
