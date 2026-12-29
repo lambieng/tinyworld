@@ -176,6 +176,23 @@ window.WONDERLAND = {
       "gallery": [],
       "blocks": [],
       "attachments": []
+    },
+    {
+      "id": "item-1798585983679-x462",
+      "type": "Video",
+      "label": "Video",
+      "title": "",
+      "description": "",
+      "body": "",
+      "symbol": "▶",
+      "color": "sage",
+      "image": "",
+      "video": "https://youtu.be/t1adqQ-ELA0?si=XXlBYIyclQAzQpW7",
+      "file": "",
+      "attachments": [],
+      "layout": "story",
+      "gallery": [],
+      "blocks": []
     }
   ],
   "reflections": [
