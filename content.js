@@ -204,17 +204,6 @@ window.WONDERLAND = {
   ],
   "playlists": [
     {
-      "name": "Disney",
-      "icon": "♫",
-      "mood": "",
-      "tracks": [
-        {
-          "title": "When will my life begin",
-          "src": "https://youtu.be/kRXmAIHYQR4?si=0lJDm6yIkBemcv3U"
-        }
-      ]
-    },
-    {
       "name": "Một ngày đầy nắng",
       "icon": "☀",
       "mood": "Piano & giai điệu vui tươi",
@@ -222,6 +211,21 @@ window.WONDERLAND = {
         {
           "title": "Nắng trong đồng cỏ",
           "src": "assets/music/sunny.mp3"
+        },
+        {
+          "title": "When will my life begin",
+          "src": "https://youtu.be/kRXmAIHYQR4?si=0lJDm6yIkBemcv3U"
+        }
+      ]
+    },
+    {
+      "name": "Disney",
+      "icon": "♫",
+      "mood": "",
+      "tracks": [
+        {
+          "title": "When will my life begin",
+          "src": "https://youtu.be/kRXmAIHYQR4?si=0lJDm6yIkBemcv3U"
         }
       ]
     },
