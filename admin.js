@@ -36,6 +36,53 @@
  }
  const sourceLabel=source=>source?.kind==="spotify"?"Spotify":source?.kind==="youtube"?"YouTube":source?.kind==="audio"?"Tệp âm thanh / link trực tiếp":"Chưa có link hợp lệ";
  function normalizeMusic(raw){return raw.filter(p=>p&&Array.isArray(p.tracks)).map(p=>({name:typeof p.name==="string"?p.name:"Playlist",icon:typeof p.icon==="string"?p.icon:"♫",mood:typeof p.mood==="string"?p.mood:"",tracks:p.tracks.filter(t=>t&&typeof t==="object"&&!t.local).map(t=>({title:typeof t.title==="string"?t.title:"",src:typeof t.src==="string"?t.src:"",...(typeof t.fileName==="string"?{fileName:t.fileName}:{})}))}));}
+ const defaultYears=[
+  {label:"Năm 1",title:"Điểm xuất phát",body:"Củng cố Giải tích, Đại số tuyến tính, Python và tiếng Anh; xây nền tảng tư duy dữ liệu.",icon:"✧"},
+  {label:"Năm 2",title:"Hành trình phát triển",body:"Học xác suất, thống kê, SQL, phân tích và trực quan hóa dữ liệu qua dự án nhỏ.",icon:"❋"},
+  {label:"Năm 3",title:"Giải mã những vì sao",body:"Khám phá Machine Learning, AI, nghiên cứu khoa học và những bài toán thực tế.",icon:"✦"},
+  {label:"Năm 4",title:"Chạm tới ước mơ",body:"Hoàn thiện dự án cá nhân, thực tập, khóa luận và định hướng nghề nghiệp.",icon:"☀"}
+ ];
+ const oldPoints=[[14,72],[29,42],[43,67],[58,32],[73,58],[86,22]];
+ const txt=(v,f)=>typeof v==="string"?v:f;
+ const coord=(v,f,min,max)=>v!==""&&v!=null&&Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):f;
+ function normalizeAdventure(d){
+  const r=d.roadmap||{},m=d.creativeMap||{};
+  d.roadmap={enabled:r.enabled!==false,title:(!r.title||r.title==="Bốn năm, bốn mùa trưởng thành")?"Lộ trình phát triển":r.title,intro:txt(r.intro,"Mỗi bước chân nhỏ đều đưa mình đến gần hơn với ước mơ."),years:defaultYears.map((base,i)=>{const v=r.years?.[i]||{},previous=["Gieo hạt tri thức","Khám phá rừng dữ liệu","Giải mã những vì sao","Vươn tới chân trời"][i];return Object.fromEntries(Object.entries(base).map(([k,f])=>[k,k==="title"&&v[k]===previous?f:txt(v[k],f)]))})};
+  const points=Array.isArray(m.points)?m.points:[],works=d.works;
+  const fallbackTitle="Bản đồ kho báu";
+  const fallbackIntro="Chạm vào từng chặng để khám phá tên bài. Nhấn vào chặng đã chọn hoặc nút Mở chặng để bắt đầu.";
+  const defaultY=[71,41,68,32,63,35,67,26];
+  d.creativeMap={enabled:true,title:(!m.title||m.title==="Bản đồ Hành trình sáng tạo"||m.title==="Bản đồ kho báu sáng tạo")?fallbackTitle:m.title,intro:(!m.intro||m.intro==="Chạm vào một địa điểm để mở ra tên bài học và tiếp tục chuyến phiêu lưu.")?fallbackIntro:m.intro,version:2,points:works.map((w,i)=>{
+    const p=points.find(p=>p?.id===w.id)||{},x=works.length===1?50:10+80*i/(works.length-1),y=defaultY[i%defaultY.length];
+    const oldIndex=points.findIndex(q=>q?.id===w.id),old=oldPoints[oldIndex];
+    const oldDefault=m.version!==2&&old&&p.x===old[0]&&p.y===old[1];
+    const customPosition=p.customPosition===true||(m.version!==2&&p.x!=null&&p.y!=null&&!oldDefault);
+    const label=typeof p.label==="string"&&p.label.trim()&&!/^(?:Bài|Chặng)\s*\d+$/i.test(p.label.trim())?p.label:"Chặng "+(i+1);
+    const names=["Ngôi làng công nghệ","Thư viện bí mật","Thung lũng trí tuệ","Cây cầu kết nối","Khu vườn sáng tạo","Pháo đài an toàn"];
+    const lessonIndex=works.slice(0,i+1).filter(a=>a.type==="Bài tập").length-1;
+    const defaultPlace=w.type==="Video"?"Rạp chiếu phim tí hon":w.type==="Infographic"?"Phòng tranh nhiệm màu":names[lessonIndex]||"Trạm khám phá";
+    const place=typeof p.place==="string"&&p.place.trim()?p.place:defaultPlace;
+    return {id:w.id,label,place,x:coord(customPosition?p.x:null,x,9,91),y:coord(customPosition?p.y:null,y,13,83),customPosition};
+  })};
+  const book=d.reflectionBook||{},hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(v||"")?v:f;
+  d.reflectionBook={title:txt(book.title,"Tổng kết hành trình"),subtitle:txt(book.subtitle,"Những trang viết về một hành trình nhỏ"),paper:hex(book.paper,"#fbf3de"),ornament:["floral","stars","plain"].includes(book.ornament)?book.ornament:"floral"};
+  d.reflections=d.reflections.map(x=>({...x,image:txt(x.image,"")}));
+  const magic=d.magic||{},tip=magic.tooltips||{};
+  d.magic={...Object.fromEntries(["cursor","ink","portal","flowers","fireflies","tooltipsEnabled","easter","parallax","cats"].map(k=>[k,magic[k]!==false])),
+    speed:coord(magic.speed,100,50,150),density:coord(magic.density,65,0,100),landscapeVersion:2,season:magic.landscapeVersion===2&&["auto","original","spring","summer","autumn","winter"].includes(magic.season)?magic.season:"original",
+    seasonalPalette:magic.seasonalPalette!==false,font:["classic","storybook","system"].includes(magic.font)?magic.font:"storybook",
+    tooltips:{explore:txt(tip.explore,"Cùng đi phiêu lưu nhé! ✧"),note:txt(tip.note,"Nhặt một lời nhắn xíu xiu!"),theme:txt(tip.theme,"Đổi trời sáng / tối nè!"),music:txt(tip.music,"Bật nhạc cùng mình nhé!"),map:txt(tip.map,"Chạm để xem tên bài, chạm lần nữa để mở!"),book:txt(tip.book,"Kéo hoặc chạm góc giấy nè!"),cats:txt(tip.cats,"Chạm để vuốt ve mèo nè!")}};
+
+  const rawCats=d.companions||{};
+  const catDefaults={
+   miu:{speed:68,dialogue:{home:"Meo! Mình là Míu, sứ giả dẫn đường của xứ sở tí hon.",about:"Chạm từng năm để mở lộ trình phát triển nha!",learning:"Bản đồ kho báu nè! Chạm địa danh để xem tên bài.",lesson:"Hãy khám phá ảnh và tài liệu ở đây nha.",journey:"Suỵt… kéo góc giấy để lật cuốn sách nhiệm màu.",pet:"Hihi! Gãi bụng nữa đi, meo~",yarn:"Meo! Cuộn len này là của Míu nha!",stamp:"Thêm một con dấu rồi! Giỏi quá!",gift:"Bạn đã viết nên một câu chuyện thật đẹp. Míu tự hào về bạn!",day:"Hoa anh đào bay rồi, đi dạo thôi!",night:"Sao đang nhấp nhánh kìa!",music:"Meo~ Có nhạc thì chuyến đi vui hơn hẳn!",note:"Nhặt được một lời nhắn nhỏ, giữ lấy nhé!",year:"Một bước chân nữa trên lộ trình trưởng thành!",map:"Chạm lần nữa để mở chặng nha.",secret:"Meo! Bạn tìm được bí mật rồi!",file:"Một chút tri thức để mang theo trên đường đi.",bookOpen:"Meo! Cuốn sách mở rồi, đọc từ từ nha.",bookTurn:"Thêm một trang ký ức nữa, hay quá!",bookLast:"Đã tới trang cuối rồi! Nhấn Đóng sách nhé.",bookClose:"Khép sách rồi! Hẹn gặp lại nha."},meeting:["Bông ơi, bạn có tìm được kho báu không?","Meo! Hôm nay trời thật đẹp, Bông nhỉ?","Bông, đừng quên con dấu của khách nhé!","Đi tiếp thôi, Bông!"]},
+   bong:{speed:60,dialogue:{home:"Mình là Bông! Ghé thăm mỗi chặng để nhặt con dấu nhé.",about:"Mình thích những ước mơ nhỏ mà lấp lánh của Trang.",learning:"Nhấn chặng đã chọn để mở bài và nhận con dấu nhé!",lesson:"Đọc xong, quay về bản đồ để đi tiếp nhé!",journey:"Đọc hết rồi nhớ khép sách lại nha!",pet:"Meoo! Bông vui quá, lăn một vòng nè!",yarn:"Bông bắt được cuộn len rồi, hihi!",stamp:"Một dấu chân nhỏ, một bước tiến lớn!",gift:"Bông chúc bạn luôn giữ được niềm vui khám phá!",day:"Hoa anh đào thật dịu dàng!",night:"Chúc bạn có một đêm nhiệm màu.",music:"Bông muốn nhún nhảy theo bài nhạc này!",note:"Một lời nhắn bé xíu, một niềm vui to!",year:"Mỗi năm đều có một điều kỳ diệu.",map:"Mở bài để nhận con dấu nhé!",secret:"Ồ! Bạn tìm được một bí mật rồi kìa!",file:"Cất tài liệu vào chiếc túi nhỏ nhé.",bookOpen:"Cuốn sách ký ức mở ra rồi!",bookTurn:"Thêm một trang ký ức nữa, hay quá!",bookLast:"Đã tới trang cuối rồi! Nhấn Đóng sách nhé.",bookClose:"Bọn mình chúc bạn một ngày thật vui."},meeting:["Có chứ, Míu! Kho báu là những điều mới học được.","Ừ! Nhưng mình vẫn muốn ngủ một chút…","Yên tâm, mình đang giữ hộ chiếu đây!","Đợi mình liếm chân xong đã! Meo!"]}
+  };
+  d.companions=Object.fromEntries(Object.entries(catDefaults).map(([id,base])=>{const v=rawCats[id]||{};return [id,{speed:coord(v.speed,base.speed,25,150),followMouse:v.followMouse!==false,dialogue:Object.fromEntries(Object.entries(base.dialogue).map(([k,f])=>[k,txt(v.dialogue?.[k],f).slice(0,200)])),meeting:base.meeting.map((f,i)=>txt(v.meeting?.[i],f).slice(0,200))}]}));
+  const defaultGift={title:"Tám dấu chân, một bầu trời ước mơ",message:"Chúc mừng nhà thám hiểm bé nhỏ! Bạn đã đi qua đủ tám chặng đường của My Tiny World. Mỗi con dấu là một dấu chân của sự kiên trì, tò mò và lòng can đảm khi dám học điều mới. Có những ngày hành trình thật dễ dàng, cũng có những ngày chỉ một bước nhỏ đã là một chiến thắng. Hãy tự hào về tất cả những nỗ lực ấy. Mong bạn luôn giữ trong tim niềm vui khám phá, tin vào chính mình và tiếp tục viết nên câu chuyện của riêng bạn. Xứ sở tí hon khép lại một chương, nhưng thế giới rộng lớn ngoài kia vẫn đang đợi những bước chân lấp lánh của bạn. Míu và Bông luôn cổ vũ bạn. ♡"};
+  const gift=d.explorationGift||{};d.explorationGift={title:txt(gift.title,defaultGift.title).slice(0,110)||defaultGift.title,message:txt(gift.message,defaultGift.message).slice(0,2400)||defaultGift.message,speed:coord(gift.speed,100,70,140),confetti:coord(gift.confetti,112,0,160),balloons:coord(gift.balloons,16,0,24),palette:["rose","jade","violet"].includes(gift.palette)?gift.palette:"rose"};
+  return d;
+ }
  function normalise(data){
   if(!data||typeof data!=="object"||!data.profile||!Array.isArray(data.works)||!Array.isArray(data.reflections)||!Array.isArray(data.playlists)||!Array.isArray(data.messages))throw Error("Tệp sao lưu không đúng định dạng.");
   if(!Array.isArray(data.profile.goals)||!Array.isArray(data.profile.tags))throw Error("Tệp hồ sơ không hợp lệ.");
@@ -44,7 +91,7 @@
   d.works=d.works.filter(x=>x&&typeof x==="object").map(x=>({...x,layout:["story","gallery","split"].includes(x.layout)?x.layout:"story",gallery:Array.isArray(x.gallery)?x.gallery.filter(y=>y&&typeof y.src==="string"):[],blocks:Array.isArray(x.blocks)?x.blocks.filter(y=>y&&typeof y==="object"):[],attachments:Array.isArray(x.attachments)?x.attachments.filter(y=>y&&typeof y.name==="string"&&typeof y.src==="string"):[]}));
   d.canvases=window.TinyBuilder.normalizeAll(d.canvases);
   d.playlists=normalizeMusic(d.playlists);
-  return d;
+  return normalizeAdventure(d);
  }
  function openDB(){
   return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error("IndexedDB unavailable"));return;}const q=indexedDB.open("WonderlandPortfolio",1);q.onupgradeneeded=()=>q.result.createObjectStore("drafts");q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);q.onblocked=()=>reject(Error("Database blocked"));});
@@ -163,7 +210,7 @@
  }
  function mount(initial,onApply){
   let draft=normalise(initial), tab=/(?:^|[?&])tab=music(?:&|$)/.test(location.search||"")?"music":"builder", activeWork=null, activePlaylist=0, pending=0, session=null, remoteOriginal=normalise(initial), busy=false;
-  const tabs=[["music","♫ Quản lý âm nhạc"],["builder","✦ Thiết kế kéo thả"],["home","Trang chủ"],["design","Thiết kế bố cục"],["profile","About me"],["works","Bài tập & Sáng tạo"],["reflection","Tổng kết hành trình"],["socials","Mạng xã hội"]];
+  const tabs=[["music","♫ Quản lý âm nhạc"],["builder","✦ Thiết kế kéo thả"],["home","Trang chủ"],["design","Thiết kế bố cục"],["magic","✧ Phép thuật & mùa"],["companions","🐾 Míu & Bông"],["gift","🎁 Quà khám phá"],["live","Xem & sửa trực tiếp"],["history","Lịch sử chỉnh sửa"],["profile","About me"],["roadmap","Lộ trình 4 năm"],["map","Bản đồ sáng tạo"],["works","Hành trình sáng tạo"],["reflection","Tổng kết hành trình"],["socials","Mạng xã hội"]];
   const status=(msg,error=false)=>{$("admin-status").textContent=msg;$("admin-status").style.color=error?"#b45d4a":"";};
   const mark=()=>status("Có thay đổi chưa lưu.");
   // Prominent shortcut outside the tab list, so it remains visible on small screens.
@@ -244,6 +291,103 @@
    });if(!p.tracks.length)tracks.append(node("p","admin-filename","Playlist còn trống. Thêm bài bằng nút phía trên."));
    tracks.append(node("p","admin-filename","Chỉ tải nội dung bạn có quyền phát công khai; không tải xuống nhạc từ Spotify/YouTube. Khi đăng lên website, tệp được lưu riêng trong assets/music; không còn giới hạn chung 23 MB. Link dịch vụ có thể chỉ phát bản xem trước hoặc yêu cầu đăng nhập."));
   }
+  function roadmapEditor(container){
+   const r=draft.roadmap,box=panel("Lộ trình đại học · 4 năm");
+   const check=node("label","admin-file-control"),cb=node("input");cb.type="checkbox";cb.checked=r.enabled;cb.onchange=()=>{r.enabled=cb.checked;mark()};check.append(cb,node("span","","Hiển thị lộ trình trên About me"));box.append(check);
+   field(box,"Tiêu đề lộ trình",r,"title");field(box,"Lời giới thiệu",r,"intro",{multi:true});container.append(box);
+   r.years.forEach((year,i)=>{const card=panel("Mốc "+(i+1));const row=node("div","admin-row");field(row,"Nhãn năm",year,"label");field(row,"Biểu tượng",year,"icon");card.append(row);field(card,"Tên chặng",year,"title");field(card,"Mục tiêu và kế hoạch",year,"body",{multi:true});container.append(card)});
+  }
+  function mapEditor(container){
+   // Rebuild map links after adding or removing assignments without losing existing coordinates.
+   normalizeAdventure(draft);
+   const m=draft.creativeMap,box=panel("Bản đồ kho báu");
+
+   field(box,"Tiêu đề bản đồ",m,"title");field(box,"Lời hướng dẫn",m,"intro",{multi:true});box.append(node("p","admin-filename","Tất cả bài tập, video và infographic đều thành một chặng. Tên chi tiết và liên kết tự lấy từ Hành trình sáng tạo. Kéo thanh trượt để đặt điểm trên bản đồ."));container.append(box);
+   const board=panel("Kéo thả các chặng");const mapBoard=node("div","tw-map-drag-board"),dragPins=[];
+   function position(pin,point){pin.style.left=point.x+"%";pin.style.top=point.y+"%"}
+   m.points.forEach((point,i)=>{const pin=node("button","tw-map-drag-pin",point.label);pin.type="button";pin.title=point.place;position(pin,point);mapBoard.append(pin);dragPins.push(pin);
+    let active=false;pin.onpointerdown=e=>{if(e.button!==0)return;active=true;pin.setPointerCapture?.(e.pointerId);e.preventDefault()};
+    pin.onpointermove=e=>{if(!active)return;const r=mapBoard.getBoundingClientRect();point.x=Math.max(9,Math.min(91,Math.round((e.clientX-r.left)*100/r.width)));point.y=Math.max(13,Math.min(83,Math.round((e.clientY-r.top)*100/r.height)));point.customPosition=true;position(pin,point);mark();};
+    pin.onpointerup=()=>{if(active){active=false;render()}};pin.onpointercancel=()=>{active=false;render()};
+    pin.onkeydown=e=>{const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();point.x=Math.max(9,Math.min(91,point.x+delta[0]));point.y=Math.max(13,Math.min(83,point.y+delta[1]));point.customPosition=true;position(pin,point);mark()};
+   });board.append(mapBoard);container.append(board);
+   m.points.forEach((point,i)=>{const work=draft.works.find(w=>w.id===point.id);const card=panel("Chặng "+(i+1)+" · "+(work?.title||"Chưa đặt tên"));field(card,"Nhãn chặng trên bản đồ",point,"label");field(card,"Tên địa danh cổ tích",point,"place");const preview=node("div","tw-map-admin-mini");const dot=node("span","",String(i+1));preview.append(dot);card.append(preview);
+    function place(){dot.style.left=point.x+"%";dot.style.top=point.y+"%"}place();
+    for(const [axis,label,min,max] of [["x","Vị trí ngang",9,91],["y","Vị trí dọc",13,83]]){const wrap=node("label","admin-field");const caption=node("span","",label+" · "+point[axis]+"%");const input=node("input");input.type="range";input.min=String(min);input.max=String(max);input.step="1";input.value=String(point[axis]);input.oninput=()=>{point[axis]=Number(input.value);point.customPosition=true;caption.textContent=label+" · "+point[axis]+"%";place();if(dragPins[i])position(dragPins[i],point);mark()};wrap.append(caption,input);card.append(wrap)}container.append(card);
+   });
+  }
+  let lastSaved=clone(draft);
+  function historyKey(){return key+":history:"+session?.owner+"/"+session?.repo+"/"+session?.branch}
+  async function historyRead(){if(!session)return [];try{return await dbAction("readonly",s=>s.get(historyKey()))||[]}catch{return []}}
+  async function remember(label,data){if(!session||!data)return;try{const k=historyKey(),versions=await historyRead();if(versions[0]&&JSON.stringify(versions[0].data)===JSON.stringify(data))return;await dbAction("readwrite",s=>s.put([{time:new Date().toISOString(),label,data:clone(data)},...versions].slice(0,5),k))}catch{status("Không lưu được lịch sử cục bộ; hãy tạo bản sao lưu.",true)}}
+  function historyEditor(container){
+   const box=panel("Lịch sử chỉnh sửa trên thiết bị này");box.append(node("p","admin-filename","Lưu tối đa 5 bản trước khi lưu hoặc đăng. Khôi phục chỉ thay bản nháp; bạn tự kiểm tra và đăng lên GitHub nếu muốn."));container.append(box);
+   historyRead().then(versions=>{if(!box.isConnected)return;if(!versions.length){box.append(node("p","admin-filename","Chưa có phiên bản. Lịch sử được tạo khi lưu hoặc đăng."));return}for(const v of versions){const row=node("div","admin-history-row");row.append(node("span","",v.label+" · "+new Date(v.time).toLocaleString("vi-VN")));const restore=node("button","button secondary","Khôi phục");restore.type="button";restore.onclick=async()=>{if(!session||!confirm("Khôi phục phiên bản này thành bản nháp?"))return;await remember("Trước khi khôi phục",draft);draft=normalise(v.data);await save(draft);lastSaved=clone(draft);onApply(clone(draft));render();status("Đã khôi phục bản nháp. Chưa đăng lên GitHub.")};row.append(restore);box.append(row)}});
+  }
+  function catEditor(container){
+   const guide=panel("Hai sứ giả ở góc trái");guide.append(node("p","admin-filename","Mèo đứng ở góc dưới bên trái, thay đổi hành động tại chỗ. Chỉnh nhịp sinh hoạt và lời thoại của từng mèo. Lời thoại trống sẽ không xuất hiện."));container.append(guide);
+   const labels={home:"Trang chủ",about:"About me",learning:"Bản đồ kho báu",lesson:"Khi mở một chặng",journey:"Tổng kết hành trình",pet:"Khi được vuốt ve",yarn:"Khi chơi cuộn len",stamp:"Nhận con dấu",gift:"Hoàn thành 8 chặng / mở quà",day:"Chuyển ban ngày",night:"Chuyển ban đêm",music:"Điều khiển nhạc",note:"Nhặt lời nhắn",year:"Chọn năm trong lộ trình",map:"Chọn địa danh",secret:"Tìm bí mật",file:"Mở tài liệu",bookOpen:"Mở sách",bookTurn:"Lật sách",bookLast:"Trang cuối sách",bookClose:"Khép sách"};
+   for(const [id,name] of [["miu","Míu"],["bong","Bông"]]){
+    const cat=draft.companions[id],box=panel(name+" — sứ giả dẫn đường");
+    const preview=node("div","admin-companion-stage living-cats corner-cats"),sample=node("div","tiny-roaming-cat"),sampleBubble=node("div","tiny-roaming-bubble");sample.dataset.cat=id;sample.dataset.action="sit";sampleBubble.hidden=true;sampleBubble.append(node("strong","",name),node("span","",""));const sampleButton=node("button","tiny-roaming-cat-action");sampleButton.type="button";sampleButton.setAttribute("aria-label","Xem thử mèo "+name);sampleButton.append(node("span","tiny-roaming-sprite"),node("span","tiny-yarn-ball"),node("span","tiny-roaming-name",name));sample.append(sampleBubble,sampleButton);preview.append(sample);box.append(preview);
+    const ctl=node("div","admin-companion-controls"),actions=node("select"),context=node("select"),say=node("button","button secondary","Thử lời thoại");say.type="button";
+    for(const [value,label] of [["sit","Ngồi"],["stand","Đứng"],["hop","Nhảy"],["groom","Liếm chân"],["yarn","Chơi cuộn len"],["stretch","Vươn vai"],["rest","Nằm nghỉ"],["play","Lăn ngửa"]]){const opt=node("option","",label);opt.value=value;actions.append(opt)}
+    for(const [value,label] of Object.entries(labels)){const opt=node("option","",label);opt.value=value;context.append(opt)}
+    actions.setAttribute("aria-label","Hành động xem thử của "+name);context.setAttribute("aria-label","Ngữ cảnh lời thoại");
+    actions.onchange=()=>{sample.dataset.action=actions.value;sampleBubble.hidden=true};const showLine=()=>{sampleBubble.children[1].textContent=cat.dialogue[context.value]||"";sampleBubble.hidden=!sampleBubble.children[1].textContent};say.onclick=showLine;sampleButton.onclick=()=>{sample.dataset.action=sample.dataset.action==="yarn"?"play":"yarn";actions.value=sample.dataset.action;context.value=sample.dataset.action==="yarn"?"yarn":"pet";showLine()};
+    ctl.append(actions,context,say);box.append(ctl);
+    const speed=node("label","admin-field"),cap=node("span","","Nhịp hoạt động · "+cat.speed),range=node("input");range.type="range";range.min=25;range.max=150;range.value=cat.speed;const tempo=()=>sample.style.setProperty("--cat-tempo",String(Math.max(.68,Math.min(1.45,68/cat.speed))));tempo();range.oninput=()=>{cat.speed=Number(range.value);cap.textContent="Nhịp hoạt động · "+cat.speed;tempo();mark()};speed.append(cap,range);box.append(speed);
+    for(const [key,label] of Object.entries(labels)){const input=field(box,label,cat.dialogue,key,{multi:true});input.maxLength=200;}
+    box.append(node("h3","","Lời thoại khi gặp bạn mèo kia"));cat.meeting.forEach((v,i)=>{const input=field(box,"Cuộc trò chuyện "+(i+1),cat.meeting,i,{multi:true});input.maxLength=200});container.append(box);
+   }
+   const giftLink=panel("Phần thưởng sau 8 dấu");const toGift=node("button","button secondary","🎁 Thiết kế và xem trước quà");toGift.type="button";toGift.onclick=()=>{tab="gift";render()};giftLink.append(toGift);container.append(giftLink);
+  }
+  function giftEditor(container){
+   const g=draft.explorationGift,box=panel("Món quà sau 8 chặng");box.append(node("p","admin-filename","Khách nhận quà sau khi thu đủ 8 con dấu khác nhau. Xem trước chạy toàn bộ chuỗi: hộp 3D rung, nắp bật, pháo giấy và bóng bay, cuộn thư mở dần. Bấm Cất thư để xem giấy cuộn lại; không cộng dấu, không đánh dấu đã nhận quà và không cần lưu bản nháp."));
+   const previewBtn=node("button","button primary","🎁 Xem trước mở & cất thư");previewBtn.type="button";previewBtn.onclick=()=>{if(typeof window.TinyGiftPreview==="function")window.TinyGiftPreview(clone(g));else status("Hãy cập nhật script.js cùng phiên bản để mở xem trước.",true)};box.append(previewBtn);
+   field(box,"Tiêu đề lời chúc",g,"title").maxLength=110;field(box,"Thư chúc mừng",g,"message",{multi:true}).maxLength=2400;
+   choose(box,"Màu hộp quà & pháo giấy",g,"palette",[["rose","Hồng cổ tích"],["jade","Xanh ngọc"],["violet","Tím oải hương"]]);
+   for(const [key,label,min,max] of [["speed","Tốc độ mở hộp và cuộn thư (%)",70,140],["confetti","Số mảnh pháo giấy",0,160],["balloons","Số bóng bay",0,24]]){const wrap=node("label","admin-field"),cap=node("span","",label+" · "+g[key]),input=node("input");input.type="range";input.min=min;input.max=max;input.value=g[key];input.oninput=()=>{g[key]=Number(input.value);cap.textContent=label+" · "+g[key];mark()};wrap.append(cap,input);box.append(wrap)}
+   const again=node("button","button secondary","Xem thử với thiết lập mới");again.type="button";again.onclick=previewBtn.onclick;box.append(again);container.append(box);
+  }
+
+  function magicEditor(container){
+   const m=draft.magic,box=panel("Hiệu ứng phép thuật");const toggles=[["cursor","Bụi phép theo chuột"],["ink","Chữ mực nhiệm màu"],["portal","Cổng chuyển trang"],["flowers","Cánh hoa anh đào ban ngày"],["fireflies","Sao nhấp nhánh ban đêm"],["tooltipsEnabled","Chú thích phép thuật"],["easter","Bí mật ẩn"],["parallax","Phong cảnh Parallax"],["cats","Hai sứ giả mèo"]];
+   toggles.forEach(([k,label])=>{const row=node("label","admin-magic-toggle"),input=node("input");input.type="checkbox";input.checked=m[k];input.onchange=()=>{m[k]=input.checked;mark()};row.append(input,node("span","",label));box.append(row)});
+   for(const [k,label,min,max] of [["speed","Tốc độ hiệu ứng",50,150],["density","Mật độ bụi phép / hoa anh đào / sao",0,100]]){const row=node("label","admin-field"),caption=node("span","",label+" · "+m[k]+"%"),inp=node("input");inp.type="range";inp.min=min;inp.max=max;inp.value=m[k];inp.oninput=()=>{m[k]=Number(inp.value);caption.textContent=label+" · "+m[k]+"%";mark()};row.append(caption,inp);box.append(row)}
+   container.append(box);
+   const theme=panel("Thư viện giao diện bốn mùa");
+   choose(theme,"Phong cảnh",m,"season",[["original","Phong cảnh gốc (mặc định)"],["auto","Tự động theo tháng"],["spring","Xuân"],["summer","Hạ"],["autumn","Thu"],["winter","Đông"]]);
+   choose(theme,"Font tiêu đề",m,"font",[["storybook","Truyện cổ"],["classic","Georgia cổ điển"],["system","Hiện đại"]]);
+   const palette=node("label","admin-magic-toggle"),check=node("input");check.type="checkbox";check.checked=m.seasonalPalette;check.onchange=()=>{m.seasonalPalette=check.checked;mark()};palette.append(check,node("span","","Phối bảng màu theo mùa"));theme.append(palette);container.append(theme);
+   const tips=panel("Chú thích dễ thương");for(const [k,label] of [["explore","Nút cùng khám phá"],["note","Nút nhặt lời nhắn"],["theme","Chế độ sáng/tối"],["music","Tiny Radio"],["map","Bản đồ"],["book","Góc lật sách"],["cats","Sứ giả mèo"]])field(tips,label,m.tooltips,k);
+   container.append(tips);
+  }
+  function liveEditor(container){
+   const box=panel("Xem & sửa trực tiếp");box.append(node("p","admin-filename","Chọn trang và kích thước màn hình, nhấp vào vùng chữ có viền chấm để sửa ngay. Các khối kéo thả nâng cao vẫn ở mục Thiết kế kéo thả."));
+   const controls=node("div","admin-live-controls"),route=node("select"),device=node("select"),options=[["home","Trang chủ"],["about","About me"],["learning","Bản đồ"],["journey","Tổng kết"],...draft.works.map(w=>["lesson:"+w.id,w.title||w.label])];
+   for(const [v,t] of options){const o=node("option","",t);o.value=v;route.append(o)}
+   for(const [v,t] of [["100%","Máy tính"],["768px","Máy tính bảng"],["390px","Điện thoại"]]){const o=node("option","",t);o.value=v;device.append(o)}
+   route.setAttribute("aria-label","Trang xem trước");device.setAttribute("aria-label","Kích thước màn hình");
+   const frame=node("iframe","admin-live-frame");frame.title="Bản xem trước chỉnh sửa trực tiếp";frame.referrerPolicy="no-referrer";
+   const refresh=node("button","button secondary","Nạp bản nháp");refresh.type="button";controls.append(route,device,refresh);const wrap=node("div","admin-live-wrapper");wrap.append(frame);box.append(controls,wrap);container.append(box);
+   const targetOrigin=location.protocol==="file:"?"*":location.origin;
+   function send(){if(!session||!frame.isConnected)return;frame.contentWindow?.postMessage({type:"tinyworld-preview-data",data:clone(draft)},targetOrigin)}
+   function load(){const value=route.value,base=new URL(location.href);base.search="";base.hash="";base.searchParams.set("twPreview","1");
+    if(preview){base.hash=value.startsWith("lesson:")?"lesson="+encodeURIComponent(value.slice(7)):value}
+    else{base.pathname=base.pathname.replace(/[^/]*$/,value==="home"?"index.html":value==="about"?"about.html":value==="journey"?"journey.html":"learning.html");if(value.startsWith("lesson:"))base.searchParams.set("bai",value.slice(7))}
+    frame.src=base.href;
+   }
+   function receive(e){if(!session||!frame.isConnected)return;if(e.source!==frame.contentWindow||(location.protocol!=="file:"&&e.origin!==location.origin))return;
+     if(e.data?.type==="tinyworld-preview-ready"){send();return}
+     if(e.data?.type!=="tinyworld-preview-edit"||typeof e.data.value!=="string"||e.data.value.length>100000)return;
+     const {group,key,id,value}=e.data;const allowed={home:["title","accent","intro","footer"],profile:["name","bio","extra","portfolioPurpose"],work:["title","description","body"],book:["title","subtitle"]};
+     if(!allowed[group]?.includes(key))return;const obj=group==="work"?draft.works.find(w=>w.id===id):group==="book"?draft.reflectionBook:draft[group];if(obj){obj[key]=value;mark()}
+   }
+   if(liveEditor.listener)window.removeEventListener("message",liveEditor.listener);liveEditor.listener=receive;window.addEventListener("message",receive);
+   frame.onload=send;route.onchange=load;device.onchange=()=>{frame.style.width=device.value};refresh.onclick=send;load();
+  }
+
   function render(){
    musicShortcut.setAttribute("aria-pressed",String(tab==="music"));
    const container=$("admin-fields");container.replaceChildren();$("admin-tabs").replaceChildren();
@@ -251,8 +395,13 @@
    if(tab==="builder"){window.TinyBuilder.mount(container,draft,{mark,readFile,pending:n=>{pending+=n}});}
    if(tab==="home"){const box=panel("Trang chủ");field(box,"Tiêu đề dòng 1",draft.home,"title");field(box,"Tiêu đề dòng 2",draft.home,"accent");field(box,"Lời giới thiệu",draft.home,"intro",{multi:true});field(box,"Lời nhắn chân trang",draft.home,"footer");container.append(box);}
    if(tab==="design"){
-    const box=panel("Thiết kế tổng thể");choose(box,"Bảng màu",draft.design,"palette",[["forest","Xanh rừng cổ tích"],["peach","Hồng đào ấm áp"],["sky","Xanh trời trong trẻo"]]);choose(box,"Căn tiêu đề trang chủ",draft.design,"heroAlign",[["left","Căn trái"],["center","Căn giữa"]]);choose(box,"Số cột trong thư viện bài tập",draft.design,"workColumns",[["3","3 cột"],["2","2 cột"]]);box.append(node("p","admin-filename","Nhấn Lưu bản nháp rồi Xem website để kiểm tra thiết kế. Tùy chỉnh bố cục trang bài tập riêng trong mục Bài tập & Sáng tạo."));container.append(box);
+    const box=panel("Thiết kế tổng thể");choose(box,"Bảng màu",draft.design,"palette",[["forest","Xanh rừng cổ tích"],["peach","Hồng đào ấm áp"],["sky","Xanh trời trong trẻo"]]);choose(box,"Căn tiêu đề trang chủ",draft.design,"heroAlign",[["left","Căn trái"],["center","Căn giữa"]]);box.append(node("p","admin-filename","Nhấn Lưu bản nháp rồi Xem website để kiểm tra thiết kế. Tùy chỉnh bố cục trang bài tập riêng trong mục Hành trình sáng tạo."));container.append(box);
    }
+   if(tab==="magic"){magicEditor(container)}
+   if(tab==="companions"){catEditor(container)}
+   if(tab==="gift"){giftEditor(container)}
+   if(tab==="live"){liveEditor(container)}
+   if(tab==="history"){historyEditor(container)}
    if(tab==="profile"){
     const box=panel("Thông tin cá nhân");const profile=draft.profile;
     field(box,"Họ và tên",profile,"fullName");field(box,"Tên gọi hiển thị",profile,"name");const row=node("div","admin-row");field(row,"Mã sinh viên",profile,"studentId");field(row,"Lớp",profile,"className");box.append(row);field(box,"Ngành học",profile,"major");field(box,"Sở thích",profile,"hobbies");upload(box,"Ảnh cá nhân",profile,"photo","image/*","image");field(box,"Giới thiệu bản thân",profile,"bio",{multi:true});field(box,"Giới thiệu bổ sung",profile,"extra",{multi:true});field(box,"Chủ đề yêu thích (ngăn cách bằng dấu phẩy)",profile,"tags",{parse:v=>v.split(",").map(x=>x.trim()).filter(Boolean)});container.append(box);
@@ -266,12 +415,18 @@
      field(card,"Nhãn bài tập / mục",item,"label");field(card,"Tiêu đề",item,"title");field(card,"Mô tả ngắn",item,"description",{multi:true});field(card,"Nội dung chi tiết",item,"body",{multi:true});layoutChooser(card,item);textBlocks(card,item);upload(card,"Ảnh bìa / infographic",item,"image","image/*","image");galleryEditor(card,item);upload(card,"Video (hoặc link YouTube)",item,"video","video/*","video");attachments(card,item);field(card,"Link tài liệu bên ngoài (nếu có)",item,"file",{placeholder:"https://..."});container.append(card);
     });
    }
-   if(tab==="reflection"){draft.reflections.forEach((item,i)=>{const box=panel("Phần "+(i+1));field(box,"Tiêu đề",item,"title");field(box,"Nội dung tổng kết",item,"body",{multi:true});container.append(box)})}
+   if(tab==="reflection"){
+    const cover=panel("Bìa và giấy sách cổ tích");field(cover,"Tên cuốn sách",draft.reflectionBook,"title");field(cover,"Dòng phụ trên bìa",draft.reflectionBook,"subtitle");field(cover,"Màu giấy",draft.reflectionBook,"paper",{type:"color"});choose(cover,"Hoa văn",draft.reflectionBook,"ornament",[["floral","Hoa lá cổ tích"],["stars","Ngôi sao nhiệm màu"],["plain","Tối giản"]]);
+    const add=node("button","button primary","+ Thêm trang sách");add.type="button";add.onclick=()=>{draft.reflections.push({title:"Trang mới",body:"",symbol:"✧",image:""});mark();render()};cover.append(add);container.append(cover);
+    draft.reflections.forEach((item,i)=>{const box=panel("Trang "+(i+1));field(box,"Tiêu đề",item,"title");field(box,"Nội dung tổng kết",item,"body",{multi:true});upload(box,"Ảnh minh họa",item,"image","image/*","image");const order=node("div","admin-order");for(const [delta,label] of [[-1,"↑ Lên"],[1,"↓ Xuống"]]){const b=node("button","admin-mini",label);b.type="button";b.disabled=i+delta<0||i+delta>=draft.reflections.length;b.onclick=()=>{[draft.reflections[i],draft.reflections[i+delta]]=[draft.reflections[i+delta],draft.reflections[i]];mark();render()};order.append(b)}const del=node("button","admin-mini","Xóa trang");del.type="button";del.onclick=()=>{if(confirm("Xóa trang này khỏi bản nháp?")){draft.reflections.splice(i,1);mark();render()}};order.append(del);box.append(order);container.append(box)})
+   }
+   if(tab==="roadmap"){roadmapEditor(container)}
+   if(tab==="map"){mapEditor(container)}
    if(tab==="music"){musicEditor(container)}
    if(tab==="socials"){const box=panel("Đường dẫn mạng xã hội");field(box,"Facebook",draft.socials,"facebook",{type:"url",placeholder:"https://www.facebook.com/..."});field(box,"Instagram",draft.socials,"instagram",{type:"url",placeholder:"https://www.instagram.com/..."});field(box,"Spotify",draft.socials,"spotify",{type:"url",placeholder:"https://open.spotify.com/..."});container.append(box)}
   }
   function current(){if(!session)throw Error("Bạn cần đăng nhập.");if(pending)throw Error("Hãy chờ các tệp đọc xong.");return normalise(draft)}
-  async function saveNow(){try{const data=current();const ok=await save(data);onApply(clone(data));status(ok?"Đã lưu bản nháp và cập nhật website trên thiết bị này.":"Đã cập nhật bản xem, nhưng không lưu được vào trình duyệt. Hãy xuất file hoặc sao lưu ngay.",!ok)}catch(e){status(e.message,true)}}
+  async function saveNow(){try{const data=current();await remember("Trước khi lưu bản nháp",lastSaved);const ok=await save(data);lastSaved=clone(data);onApply(clone(data));status(ok?"Đã lưu bản nháp và cập nhật website trên thiết bị này.":"Đã cập nhật bản xem, nhưng không lưu được vào trình duyệt. Hãy xuất file hoặc sao lưu ngay.",!ok)}catch(e){status(e.message,true)}}
   $("admin-save").onclick=saveNow;$("admin-save-bottom").onclick=saveNow;
   $("admin-export").onclick=()=>{try{const data=current();if(size(data)>MAX_EXPORT)throw Error("Bản xuất thủ công vượt 80 MB. Hãy dùng nút Đăng lên website để lưu tệp riêng.");download("content.js",dataCode(data),"text/javascript;charset=utf-8");status("Đã xuất content.js. Các đường dẫn assets hiện có cần giữ nguyên trên repository.")}catch(e){status(e.message,true)}};
   $("admin-backup").onclick=()=>{try{download("wonderland-backup.json",JSON.stringify(current(),null,2),"application/json");status("Đã tạo bản sao lưu.")}catch(e){status(e.message,true)}};
@@ -299,7 +454,7 @@
     const code=meta.encoding==="base64"&&meta.content?decode(meta.content):await github(contentPath(candidate),token,{raw:true});
     remoteOriginal=parseRemote(code);candidate.sha=meta.sha;session=candidate;
     let saved=await storedDraft();draft=saved&&confirm("Có bản nháp trên máy. Bạn muốn mở bản nháp thay vì nội dung mới nhất trên GitHub?")?saved:clone(remoteOriginal);
-    onApply(clone(draft));render();$("github-account").textContent="Đã xác thực @"+user.login+" · "+repo+"/"+branch;$("admin-login-panel").hidden=true;$("admin-editor").hidden=false;status("Đã mở khóa. Sửa nội dung rồi bấm Đăng lên website.");
+    lastSaved=clone(draft);onApply(clone(draft));render();$("github-account").textContent="Đã xác thực @"+user.login+" · "+repo+"/"+branch;$("admin-login-panel").hidden=true;$("admin-editor").hidden=false;status("Đã mở khóa. Sửa nội dung rồi bấm Đăng lên website.");
    }catch(err){session=null;loginStatus(err.message,true)}finally{busy=false;token="";$("github-login").disabled=false}
   });
   $("github-logout").onclick=()=>{if(busy)return;lock();loginStatus("Đã đăng xuất. Token đã được xóa khỏi phiên.")};
@@ -311,9 +466,9 @@
    try{
     const active=session;
     $("admin-fields").inert=true;$("admin-tabs").inert=true;
-    await save(data);
+    await remember("Trước khi đăng website",remoteOriginal);await save(data);
     const result=await publishSeparated(active,data,(i,total,name)=>status("Đang tải tệp "+i+"/"+total+": "+name));
-    active.sha=result.sha;remoteOriginal=clone(result.data);draft=clone(result.data);onApply(clone(result.data));render();await clear();status("Đã đăng nội dung và tách "+result.count+" tệp nhúng. GitHub Pages cần một lúc để triển khai phiên bản mới.");
+    active.sha=result.sha;remoteOriginal=clone(result.data);draft=clone(result.data);lastSaved=clone(result.data);onApply(clone(result.data));render();await clear();status("Đã đăng nội dung và tách "+result.count+" tệp nhúng. GitHub Pages cần một lúc để triển khai phiên bản mới.");
    }catch(err){status(err.message,true)}finally{busy=false;$("admin-fields").inert=false;$("admin-tabs").inert=false;$("admin-publish").disabled=false;$("github-logout").disabled=false}
   };
   window.addEventListener("beforeunload",()=>{session=null});

@@ -75,7 +75,7 @@ function renderPublic(config,view,lessonId){
   const legacy=document.getElementById("lesson-content");if(p.mode==="replace"){legacy.hidden=true;legacy.dataset.twHidden="1"}
   legacy.after(host);
  }else{
-  if(p.mode==="replace")for(const child of [...target.children]){if(child.classList.contains("chapter-end")|| (view==="learning"&&child.id==="hoc-tap"))continue;child.hidden=true;child.dataset.twHidden="1"}
+  if(p.mode==="replace")for(const child of [...target.children]){if(child.classList.contains("chapter-end")||child.id==="tiny-roadmap"||child.id==="tiny-creative-map"||child.id==="hanh-trinh"|| (view==="learning"&&child.id==="hoc-tap"))continue;child.hidden=true;child.dataset.twHidden="1"}
   if(view==="learning"&&p.mode==="replace"){const work=target.querySelector("#hoc-tap");target.insertBefore(host,work)}
   else{const end=target.querySelector(".chapter-end");if(end)target.insertBefore(host,end);else target.append(host)}
  }
@@ -88,9 +88,9 @@ function importContent(key,data){
  function text(value,title=false){if(!value)return;const b=createBlock("text",y);b.x=45;b.w=910;b.size=title?46:26;b.font=title?"serif":"sans";b.bold=title;b.text=value;let lines=value.split("\n").reduce((n,line)=>n+Math.max(1,Math.ceil(line.length/(title?35:60))),0);b.h=Math.max(title?95:80,Math.ceil(lines*b.size*1.6+32));p.blocks.push(b);y+=b.h+12}
  function media(type,src,name,caption=""){if(!src)return;const b=createBlock(type,y);b.x=45;b.w=910;b.h=type==="file"?85:450;b.src=src;b.name=name||"";b.caption=caption;p.blocks.push(b);y+=b.h+18}
  function link(label,src){const b=createBlock("link",y);b.x=45;b.w=910;b.h=75;b.text=label;b.src=src;p.blocks.push(b);y+=b.h+15}
- if(key==="home"){text(data.home.title+" "+data.home.accent,true);text(data.home.intro);link("About me","about.html");link("Học tập & Sáng tạo","learning.html");link("Tổng kết hành trình","journey.html")}
+ if(key==="home"){text(data.home.title+" "+data.home.accent,true);text(data.home.intro);link("About me","about.html");link("Hành trình sáng tạo","learning.html");link("Tổng kết hành trình","journey.html")}
  if(key==="about"){const a=data.profile;text("About me",true);media("image",a.photo,"Ảnh cá nhân");text(a.name,true);text(a.bio);text(a.extra);text([["Họ và tên",a.fullName],["Mã sinh viên",a.studentId],["Lớp",a.className],["Ngành học",a.major],["Sở thích",a.hobbies]].map(([l,v])=>l+": "+(v||"Chưa bổ sung")).join("\n"));for(const g of a.goals){text(g.title,true);text(g.body)}text("Mục tiêu của portfolio",true);text(a.portfolioPurpose)}
- if(key==="learning"){text("Học tập & Sáng tạo",true);text("Khám phá các bài tập, video và infographic của mình.")}
+ if(key==="learning"){text("Hành trình sáng tạo",true);text("Khám phá các bài tập, video và infographic của mình.")}
  if(key==="journey"){text("Tổng kết hành trình",true);for(const r of data.reflections){text(r.title,true);text(r.body)}}
  if(key.startsWith("lesson:")){const item=data.works.find(w=>w.id===key.slice(7));if(item){text(item.body);for(const b of item.blocks||[]){text(b.title,true);text(b.body)}media("image",item.image,item.title);for(const g of item.gallery||[])media("image",g.src,g.name,g.caption);media("video",item.video,item.title);media("file",item.file,item.fileLabel||"Mở tài liệu");for(const f of item.attachments||[])media("file",f.src,f.name)}}
  p.height=Math.max(480,y+20);return normalizePage(p);
@@ -112,7 +112,7 @@ function mount(parent,data,api){
  function remember(){undo.push(JSON.stringify(page()));while(undo.length>1&&(undo.length>40||undo.reduce((n,x)=>n+x.length,0)>35000000))undo.shift();redo=[]}
  function change(fn,refresh=true){remember();fn();api.mark();if(refresh)draw();else repaint()}
  function restore(from,to){if(!from.length)return;to.push(JSON.stringify(page()));data.canvases[key]=JSON.parse(from.pop());selected="";api.mark();draw()}
- const options=[["home","Trang chủ"],["about","About me"],["learning","Học tập & Sáng tạo"],["journey","Tổng kết hành trình"],...data.works.map(w=>["lesson:"+w.id,(w.label||w.type)+" · "+w.title])];
+ const options=[["home","Trang chủ"],["about","About me"],["learning","Hành trình sáng tạo"],["journey","Tổng kết hành trình"],...data.works.map(w=>["lesson:"+w.id,(w.label||w.type)+" · "+w.title])];
  field(bar,"Trang cần thiết kế","select",key,v=>{key=v;selected="";undo=[];redo=[];draw()},{options});
  bar.append(button("↶ Hoàn tác",()=>restore(undo,redo)),button("↷ Làm lại",()=>restore(redo,undo)),button("▥ Desktop / Điện thoại",()=>{mobile=!mobile;draw()}));
  left.append(el("h3","","Thêm khối"));
