@@ -19,20 +19,20 @@ window.WONDERLAND = {
       {
         "title": "Mục tiêu",
         "symbol": "✿",
-        "body": "Xây dựng nền tảng kiến thức vững chắc, rèn luyện tư duy logic, khả năng tự học và kĩ năng sử dụng công nghệ trong học tập."
+        "body": "- Xây dựng nền tảng kiến thức vững chắc về Toán học, Xác suất – Thống kê, Đại số tuyến tính và Giải tích.\n- Thành thạo các ngôn ngữ và công cụ lập trình phục vụ phân tích dữ liệu như Python, SQL và các thư viện khoa học dữ liệu.\n- Hiểu sâu các thuật toán Machine Learning, Deep Learning và những nguyên lý nền tảng của Trí tuệ nhân tạo.\n- Phát triển tư duy logic, tư duy phản biện, khả năng phân tích và giải quyết vấn đề.\n- Chủ động tham gia các dự án, cuộc thi học thuật và nghiên cứu khoa học để vận dụng kiến thức vào thực tiễn."
       },
       {
         "title": "Ước mơ",
         "symbol": "✦",
-        "body": "Trở thành một người có khả năng khám phá, sáng tạo và vận dụng kiến thức để giải quyết những vấn đề thực tiễn."
+        "body": "Em ước mơ trở thành một chuyên gia Khoa học dữ liệu có nền tảng chuyên môn vững vàng, tư duy sáng tạo và khả năng biến tri thức thành những giá trị thiết thực. Em mong muốn được đi sâu vào nghiên cứu, phát triển và ứng dụng Trí tuệ nhân tạo để tìm kiếm lời giải cho những vấn đề trong cuộc sống, đồng thời tạo ra những sản phẩm công nghệ hữu ích, góp phần thúc đẩy sự tiến bộ của khoa học và xã hội. Xa hơn nữa, em hy vọng có cơ hội được học tập, nghiên cứu và làm việc trong những môi trường công nghệ tiên tiến hơn, nơi bản thân có thể không ngừng khám phá, thử thách giới hạn và trưởng thành. Với em, ước mơ không chỉ là chạm đến một vị trí nghề nghiệp đáng tự hào, mà còn là hành trình dùng những gì mình học được để tạo nên điều có ý nghĩa cho thế giới."
       },
       {
         "title": "Định hướng phát triển cá nhân",
         "symbol": "⌁",
-        "body": "Tiếp tục trau dồi kiến thức toán học, lập trình và trí tuệ nhân tạo; phát triển kĩ năng hợp tác, giao tiếp và sáng tạo nội dung số."
+        "body": "- Phát triển theo hướng Data Scientist / Quantitative Developer, chú trọng nền tảng Toán học, tư duy nghiên cứu và khả năng ứng dụng AI vào thực tiễn.\n- Lấy tinh thần học hỏi, tuân thủ các nguyên tắc đạo đức, tính minh bạch và sáng tạo làm nền tảng cho sự phát triển lâu dài."
       }
     ],
-    "portfolioPurpose": "Portfolio là nơi hệ thống hóa các bài tập và sản phẩm học tập, giới thiệu năng lực cá nhân, ghi lại quá trình vận dụng công nghệ số và nhìn lại những tiến bộ, trải nghiệm cũng như bài học sau khi thực hiện dự án.",
+    "portfolioPurpose": "Portfolio cá nhân này được xây dựng với những mục tiêu chính:\n- Tổng hợp, trình bày các bài tập, sản phẩm thực hành và dự án học tập của môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, tạo thành một không gian lưu trữ khoa học và thuận tiện tra cứu.\n- Là minh chứng cho những kỹ năng đã tích lũy như quản lý thông tin, khai thác công cụ số, xây dựng Prompt, ứng dụng AI, làm việc nhóm và sáng tạo nội dung số.\n- Ghi lại hành trình học hỏi, những kiến thức tiếp thu được, khó khăn đã vượt qua và sự tiến bộ của bản thân.",
     "photoName": "Mèo Nô Đùa Dưới Tán Hoa Hồng Cổ Tích.png"
   },
   "socials": {
