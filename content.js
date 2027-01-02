@@ -295,7 +295,7 @@ window.WONDERLAND = {
   "home": {
     "title": "My Tiny",
     "accent": "World",
-    "intro": "Thế giới nhỏ bé, những ước mơ không nhỏ.",
+    "intro": "Thế giới nhỏ bé, nhưng ước mơ không nhỏ.",
     "footer": "Cảm ơn vì đã ghé qua!"
   },
   "design": {
@@ -437,12 +437,12 @@ window.WONDERLAND = {
     "fireflies": true,
     "tooltipsEnabled": true,
     "easter": true,
-    "parallax": false,
+    "parallax": true,
     "cats": true,
     "speed": 100,
-    "density": 65,
+    "density": 71,
     "landscapeVersion": 2,
-    "season": "auto",
+    "season": "original",
     "seasonalPalette": true,
     "font": "storybook",
     "tooltips": {
@@ -451,7 +451,7 @@ window.WONDERLAND = {
       "theme": "Đổi trời sáng / tối nè!",
       "music": "Bật nhạc cùng mình nhé!",
       "map": "Chạm để xem tên bài, chạm lần nữa để mở!",
-      "book": "Kéo hoặc chạm góc giấy nè!",
+      "book": "Kéo hoặc chạm góc giấy để chuyển",
       "cats": "Chạm để vuốt ve mèo nè!"
     }
   },
@@ -524,8 +524,8 @@ window.WONDERLAND = {
     }
   },
   "explorationGift": {
-    "title": "Tám dấu chân, một bầu trời ước mơ",
-    "message": "Chúc mừng nhà thám hiểm bé nhỏ! Bạn đã đi qua đủ tám chặng đường của My Tiny World. Mỗi con dấu là một dấu chân của sự kiên trì, tò mò và lòng can đảm khi dám học điều mới. Có những ngày hành trình thật dễ dàng, cũng có những ngày chỉ một bước nhỏ đã là một chiến thắng. Hãy tự hào về tất cả những nỗ lực ấy. Mong bạn luôn giữ trong tim niềm vui khám phá, tin vào chính mình và tiếp tục viết nên câu chuyện của riêng bạn. Xứ sở tí hon khép lại một chương, nhưng thế giới rộng lớn ngoài kia vẫn đang đợi những bước chân lấp lánh của bạn. Míu và Bông luôn cổ vũ bạn. ♡",
+    "title": "Tám dấu chân, một hành trình dài",
+    "message": "Chúc mừng nhà thám hiểm nhỏ! Bạn đã đi qua đủ tám chặng đường của My Tiny World ! Mỗi con dấu là một dấu chân của sự kiên trì, tò mò và lòng can đảm khi dám học điều mới. Hãy tự hào vì từng bước chân mình đã đi qua, dù lớn lao hay bé nhỏ, bởi tất cả đều góp phần tạo nên một hành trình thật đáng nhớ. Mong bạn luôn giữ trong tim niềm vui khám phá, tin vào chính mình và tiếp tục viết nên câu chuyện của riêng bạn. Xứ sở tí hon khép lại một chương, nhưng thế giới rộng lớn ngoài kia vẫn đang đợi những bước chân lấp lánh của bạn. Míu và Bông luôn cổ vũ bạn. ♡",
     "speed": 100,
     "confetti": 112,
     "balloons": 17,
