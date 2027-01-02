@@ -144,23 +144,6 @@ window.WONDERLAND = {
       "attachments": []
     },
     {
-      "id": "infographic",
-      "type": "Infographic",
-      "label": "Infographic",
-      "title": "Infographic học tập",
-      "description": "Chưa có infographic.",
-      "symbol": "▥",
-      "color": "lavender",
-      "body": "Infographic sẽ xuất hiện tại đây khi được bổ sung.",
-      "image": "",
-      "video": "",
-      "file": "",
-      "layout": "story",
-      "gallery": [],
-      "blocks": [],
-      "attachments": []
-    },
-    {
       "id": "item-1798585983679-x462",
       "type": "Video",
       "label": "Video",
@@ -338,7 +321,7 @@ window.WONDERLAND = {
       {
         "label": "Năm 4",
         "title": "Chạm tới ước mơ",
-        "body": "Hoàn thiện dự án cá nhân, thực tập, khóa luận và định hướng nghề nghiệp.",
+        "body": "Hoàn thiện dự án cá nhân, thực tập, khóa luận và hướng tới nghề nghiệp mong muốn.",
         "icon": "☀"
       }
     ]
@@ -361,7 +344,7 @@ window.WONDERLAND = {
         "id": "bai-2",
         "label": "Chặng 2",
         "place": "Thư viện bí mật",
-        "x": 20,
+        "x": 21.42857142857143,
         "y": 41,
         "customPosition": false
       },
@@ -369,7 +352,7 @@ window.WONDERLAND = {
         "id": "bai-3",
         "label": "Chặng 3",
         "place": "Thung lũng trí tuệ",
-        "x": 30,
+        "x": 32.85714285714286,
         "y": 68,
         "customPosition": false
       },
@@ -377,7 +360,7 @@ window.WONDERLAND = {
         "id": "bai-4",
         "label": "Chặng 4",
         "place": "Cây cầu kết nối",
-        "x": 40,
+        "x": 44.285714285714285,
         "y": 32,
         "customPosition": false
       },
@@ -385,7 +368,7 @@ window.WONDERLAND = {
         "id": "bai-5",
         "label": "Chặng 5",
         "place": "Khu vườn sáng tạo",
-        "x": 50,
+        "x": 55.714285714285715,
         "y": 63,
         "customPosition": false
       },
@@ -393,32 +376,24 @@ window.WONDERLAND = {
         "id": "bai-6",
         "label": "Chặng 6",
         "place": "Pháo đài an toàn",
-        "x": 60,
+        "x": 67.14285714285714,
         "y": 35,
         "customPosition": false
       },
       {
-        "id": "infographic",
+        "id": "item-1798585983679-x462",
         "label": "Chặng 7",
-        "place": "Phòng tranh nhiệm màu",
-        "x": 70,
+        "place": "Rạp chiếu phim tí hon",
+        "x": 78.57142857142857,
         "y": 67,
         "customPosition": false
       },
       {
-        "id": "item-1798585983679-x462",
-        "label": "Chặng 8",
-        "place": "Rạp chiếu phim tí hon",
-        "x": 80,
-        "y": 26,
-        "customPosition": false
-      },
-      {
         "id": "item-1798586341243-jr98",
-        "label": "Chặng 9",
+        "label": "Chặng 8",
         "place": "Phòng tranh nhiệm màu",
         "x": 90,
-        "y": 71,
+        "y": 26,
         "customPosition": false
       }
     ]
